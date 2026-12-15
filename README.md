@@ -2,7 +2,7 @@
 
 **Berkshire Hathaway Letters Archive · 1957–2026**
 
-> 站点（GitHub Pages）：<https://qingjianquwenhua.github.io/berkshire-hathaway-letters/>
+> 站点（自有子域）：<https://buffett.qingjianqu.cn/>　·　镜像：<https://qingjianquwenhua.github.io/berkshire-hathaway-letters/>
 > 仓库：<https://github.com/Qingjianquwenhua/berkshire-hathaway-letters>
 
 ---
@@ -19,7 +19,9 @@
 ## 二、目录结构
 
 ```
-index.html                     SLP 风格档案馆首页（纯静态、可离线）
+index.html                     SLP / MSDN 风格档案馆首页（纯静态 SSR，分类大表格）
+read/<年份>.html                每封信独立静态阅读页（点开即读、可下载）
+search.html                    全文检索页
 data/letters.js                86 封信的元数据与全文（供站内检索）
 data/reports.js                年度报告索引
 letters/<年份>.md              致股东信英文原文（Markdown，可下载）

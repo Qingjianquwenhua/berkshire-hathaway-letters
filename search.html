@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全文检索 · 巴菲特致股东的信 1957—2026</title>
+<style>
+:root{--line:#000}
+*{box-sizing:border-box}
+body{color:#000;background:#fff;font-family:'宋体',SimSun,'Songti SC','Noto Serif CJK SC',serif;line-height:1.9;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 60px}
+header{border-bottom:3px double #000;padding:16px 0 10px;margin-bottom:8px}
+header h1{font-size:20px;margin:0}
+.notice{border:1px solid #000;padding:8px 12px;margin:12px 0;font-size:13px;background:#fafafa}
+nav.tools a{display:inline-block;border:1px solid #000;padding:5px 10px;margin:4px 8px 4px 0;color:#000;text-decoration:none;font-size:13px}
+nav.tools a:hover{background:#000;color:#fff}
+#q{width:100%;padding:10px;border:1px solid #000;font-size:15px;margin:10px 0;font-family:inherit;background:#fff}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+th,td{border:1px solid #000;padding:4px 8px;vertical-align:top}
+th{background:#f2f2f2}
+.small{font-size:12px}
+mark{background:#ffe58a}
+.snip{font-size:12px;color:#333;margin:2px 0 8px}
+footer{border-top:3px double #000;margin-top:36px;padding-top:12px;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>全文检索 · Search</h1></header>
+<nav class="tools"><a href="index.html">← 档案馆首页 Index</a><a href="downloads/berkshire-letters.zip">打包下载 ZIP</a></nav>
+<div class="notice">输入关键词，检索 86 封信英文原文（如 margin of safety、float、cigar butt、Mistakes）。全部原文约 3.9 MB，首次打开需稍候加载。</div>
+<input type="text" id="q" placeholder="输入关键词 Search keywords...">
+<div class="small muted" id="cnt">正在加载全文数据…</div>
+<div id="res"></div>
+<footer>巴菲特致股东的信原文档案馆 · SLP 风格 · 仅供学习研究</footer>
+</div>
+<script src="data/letters.js"></script>
+<script>
+(function(){
+  var L = window.QJQ_LETTERS || [];
+  var qEl = document.getElementById('q');
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function run(){
+    var q = qEl.value.trim().toLowerCase(), out = '', n = 0;
+    if(!q){ document.getElementById('cnt').textContent = '共 ' + L.length + ' 封信，请输入关键词'; document.getElementById('res').innerHTML=''; return; }
+    for(var i = L.length - 1; i >= 0; i--){
+      var x = L[i], t = x.text.toLowerCase(), pos = t.indexOf(q);
+      if(pos < 0) continue;
+      n++;
+      var a = x.text.slice(Math.max(0, pos-70), pos), b = x.text.slice(pos, pos+90).replace(/\s+/g,' ');
+      out += '<div style="border-bottom:1px solid #000;padding:8px 0">'
+        + '<div><a href="read/' + encodeURIComponent(x.k) + '.html"><b>' + esc(x.title) + '</b></a>'
+        + ' <span class="small muted">· ' + x.y + ' · ' + esc(x.date || '') + '</span>'
+        + ' <a class="small" href="letters/' + x.k + '.md" download style="margin-left:8px">MD</a></div>'
+        + '<div class="snip">…' + esc(a) + '<mark>' + esc(qEl.value.trim()) + '</mark>' + esc(b) + '…</div></div>';
+    }
+    document.getElementById('cnt').textContent = '命中 ' + n + ' 封 / 共 ' + L.length + ' 封';
+    document.getElementById('res').innerHTML = out || '<p class="small">没有匹配结果</p>';
+  }
+  qEl.oninput = function(){ clearTimeout(window.__t); window.__t = setTimeout(run, 200); };
+  document.getElementById('cnt').textContent = '共 ' + L.length + ' 封信，请输入关键词';
+})();
+</script>
+</body>
+</html>
