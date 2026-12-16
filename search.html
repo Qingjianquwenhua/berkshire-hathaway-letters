@@ -28,21 +28,25 @@ footer{border-top:3px double #000;margin-top:36px;padding-top:12px;font-size:12p
 <div class="wrap">
 <header><h1>全文检索 · Search</h1></header>
 <nav class="tools"><a href="index.html">← 档案馆首页 Index</a><a href="downloads/berkshire-letters.zip">打包下载 ZIP</a></nav>
-<div class="notice">输入关键词，检索 86 封信英文原文（如 margin of safety、float、cigar butt、Mistakes）。全部原文约 3.9 MB，首次打开需稍候加载。</div>
-<input type="text" id="q" placeholder="输入关键词 Search keywords...">
-<div class="small muted" id="cnt">正在加载全文数据…</div>
-<div id="res"></div>
+<div class="notice">输入关键词，检索 <span id="ntot">86</span> 封信英文原文（如 margin of safety、float、cigar butt、Mistakes）。全文按需分卷懒加载：不输入就不下载正文，页面秒开。</div>
 <footer>巴菲特致股东的信原文档案馆 · SLP 风格 · 仅供学习研究</footer>
 </div>
-<script src="data/letters.js"></script>
 <script>
 (function(){
-  var L = window.QJQ_LETTERS || [];
+  var NCH = 8, loaded = 0, started = false, L = [];
+  var TOTAL = 86;
   var qEl = document.getElementById('q');
+  var cnt = document.getElementById('cnt');
+  var res = document.getElementById('res');
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function run(){
-    var q = qEl.value.trim().toLowerCase(), out = '', n = 0;
-    if(!q){ document.getElementById('cnt').textContent = '共 ' + L.length + ' 封信，请输入关键词'; document.getElementById('res').innerHTML=''; return; }
+  function render(){
+    var q = qEl.value.trim().toLowerCase();
+    if(!q){
+      cnt.textContent = '共 ' + TOTAL + ' 封信（已载入 ' + loaded + '/' + NCH + ' 卷）— 请输入关键词';
+      res.innerHTML = '';
+      return;
+    }
+    var out = '', n = 0;
     for(var i = L.length - 1; i >= 0; i--){
       var x = L[i], t = x.text.toLowerCase(), pos = t.indexOf(q);
       if(pos < 0) continue;
@@ -54,11 +58,26 @@ footer{border-top:3px double #000;margin-top:36px;padding-top:12px;font-size:12p
         + ' <a class="small" href="letters/' + x.k + '.md" download style="margin-left:8px">MD</a></div>'
         + '<div class="snip">…' + esc(a) + '<mark>' + esc(qEl.value.trim()) + '</mark>' + esc(b) + '…</div></div>';
     }
-    document.getElementById('cnt').textContent = '命中 ' + n + ' 封 / 共 ' + L.length + ' 封';
-    document.getElementById('res').innerHTML = out || '<p class="small">没有匹配结果</p>';
+    cnt.textContent = '命中 ' + n + ' 封 / 共 ' + TOTAL + ' 封（已载入 ' + loaded + '/' + NCH + ' 卷' + (loaded < NCH ? '，载入中…' : '') + '）';
+    res.innerHTML = out || '<p class="small">' + (loaded < NCH ? '检索中…目前未发现匹配' : '没有匹配结果') + '</p>';
   }
-  qEl.oninput = function(){ clearTimeout(window.__t); window.__t = setTimeout(run, 200); };
-  document.getElementById('cnt').textContent = '共 ' + L.length + ' 封信，请输入关键词';
+  function loadNext(){
+    if(loaded >= NCH) return;
+    var i = loaded + 1;
+    var sc = document.createElement('script');
+    sc.src = 'data/ls/c' + i + '.js';
+    sc.onload = sc.onerror = function(){ loaded = i; L = (window.QJQ_LS || []).slice().sort(function(a,b){ return (a.y - b.y) || String(a.date || '').localeCompare(String(b.date || '')); }); render(); loadNext(); };
+    document.head.appendChild(sc);
+  }
+  function ensure(){
+    if(started) return;
+    started = true;
+    cnt.textContent = '正在载入全文（分 8 卷按需加载）…';
+    loadNext();
+  }
+  qEl.onfocus = ensure;
+  qEl.oninput = function(){ ensure(); clearTimeout(window.__t); window.__t = setTimeout(render, 150); };
+  cnt.textContent = '共 ' + TOTAL + ' 封信 — 输入关键词后按需载入全文（首屏不下载正文）';
 })();
 </script>
 </body>
