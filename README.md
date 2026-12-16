@@ -15,6 +15,9 @@
 | 伯克希尔·哈撒韦致股东信 | 57 | 1971–2026 | 1977–2024 附伯克希尔官网原件（HTML/PDF）；2025–2026 为公开信 |
 | **合计** | **86** | **1957–2026** | 英文原文，全部可在站内在线阅读与下载 |
 | 年度报告（Annual Reports） | 31 | 1995–2025 | 伯克希尔·哈撒韦官网原件；1995–1997 为 HTML，1998 年起为 PDF |
+| 逝世公告与悼念（In Memoriam） | 1 | 2026-12-01 | Berkshire Hathaway 官方公告《Announcement of the Passing of Warren E. Buffett》＋Greg Abel 悼文《Warren Buffett, The Great American》（官网原件 dec0126.pdf） |
+
+> **收录界限（绝版收官）**：巴菲特本人 1957—2026 年信件至此全部收齐，不再有新增；此后继任者 Greg Abel 发布的致股东信不在本档收录范围，请见伯克希尔官网。
 
 ## 二、目录结构
 
